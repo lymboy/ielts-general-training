@@ -1,0 +1,146 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>剑 19 G · 听读训练</title><style>
+*{box-sizing:border-box}body{margin:0;color:#1e293b;font:15px/1.6 -apple-system,"PingFang SC",sans-serif}main,header{max-width:1410px;margin:auto;padding:14px 3%}header{display:flex;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid #cbd5e1}b,h1,h2,strong{color:#0f172a}h1{font-size:21px;margin:0 auto 0 0}button,input,select,a{font:inherit;border:1px solid #cbd5e1;color:#1e293b;background:white;border-radius:8px;padding:5px 10px;cursor:pointer}button:hover,button.on,.check{background:#e0f2fe;border-color:#38bdf8}button:focus-visible,input:focus,select:focus{outline:2px solid #0284c7}nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}#note,small,footer{font-size:13px;color:#475569}#note{margin:0 0 12px}.spread{display:grid;grid-template-columns:1fr minmax(300px,33%);gap:14px}.book{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;overflow:auto;height:calc(100vh - 180px);min-height:460px}.book img{width:100%;display:block;border-bottom:6px solid #f1f5f9}#right{height:calc(100vh - 180px);min-height:460px;display:flex;flex-direction:column;gap:9px}.fields{overflow:auto;padding:0 4px;flex:1}label{display:flex;gap:6px;align-items:center;padding:5px;border-bottom:1px solid #e2e8f0}input{width:41%;min-width:80px;flex:1;cursor:text;padding:6px}label b{min-width:24px;font-size:13px}.yes{background:#f0fdf4}.no{background:#fff1f2}.yes span{color:#166534}.no span{color:#9f1239}span{font-size:13px}#audio{width:100%;height:38px}#score{color:#075985;font-weight:600}#player[hidden]{display:none}footer{padding:8px 0}#clock{font-variant-numeric:tabular-nums;font-size:19px}#right nav{margin:0}label button{font-size:13px;padding:4px 6px}#pages{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}#pages button{font-size:13px;padding:3px 8px}
+@media(max-width:730px){main{padding:9px}.spread{display:block}.book{height:52vh;min-height:250px}#right{height:auto;min-height:180px;margin-top:10px}.fields{max-height:42vh}header{padding:9px}h1{font-size:17px}button{font-size:14px}label{font-size:13px}}
+ 
+#book iframe{width:100%;height:100%;border:0;display:block}
+#book:has(#intro:not([hidden])){height:auto;min-height:0}
+#intro{padding:15px 22px;max-width:700px}#intro h2{font-size:18px;margin-top:0}
+#intro li{padding:4px 0}
+#sources{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+#sources button,#sources a{font-size:13px;padding:4px 9px}
+#sources .ready{background:#dcfce7;border-color:#4ade80}
+#sources input{display:none}
+#fields label{min-width:0}#fields input{width:1px;min-width:46px}
+#fields select{font-size:13px;padding:5px 1px}
+#fields button{white-space:nowrap}
+#clock{white-space:nowrap}
+@media(min-width:731px){#right,.book{height:calc(100vh - 255px)}}
+</style><header><h1>剑桥 19　General Training　/　Test 1</h1><strong id="clock">00:00</strong><button id="go">开始计时</button><button id="export">导出答卷</button></header>
+<main><nav id="tabs"></nav>
+<div id="sources"><button id="pick">选择题册 PDF</button><input type="file" id="pdf" accept=".pdf,application/pdf"><button id="paper" hidden>使用纸书</button><a id="separate" target="_blank" rel="noopener" hidden>另开题册</a></div>
+<div id="note">听力与阅读分开计时，切换科目自动暂停。阅读限时 60 分钟，到时只提醒。作答后对照自己的书后答案，点「手动核对」逐题评分。刷新或关闭前请导出。</div>
+<div class="spread"><div><div class="book" id="book">
+<div id="intro"><h2>准备好 Cambridge IELTS 19 General Training · Test 1</h2>
+<ol><li>把纸书翻到相应题组，或从上方选择自己的正版 PDF。用阅读器工具栏翻页、缩放。如果浏览器无法预览，请在本机阅读器中打开题册。</li>
+<li>听力请按 Part 1 至 Part 4 顺序分别选择对应的四个本地音频。首次练习点「从第 1 段连播」，原速听一遍。只练一段时可单独载入，用播放器开始，再点「开始计时」。</li>
+<li>复盘时，先写下误听的词，再点题旁的「回听」。第 21–22、23–24 题各共用一段。38 个定位点按分段录音设置，若文件片头时长不同，请手动拖动进度条。</li>
+<li>阅读练习点「读 1A」，再点「开始计时」。每做完一组点「下一组」。核对时检查字数、拼写与单复数，答卷修改后会重新标为待核。</li></ol>
+</div><iframe hidden title="自选本地题册" id="viewer" style="display:none"></iframe></div></div>
+<div id="right">
+<div id="player"><audio controls id="audio" preload="metadata"></audio><nav><button id="play">从第 1 段连播</button><select id="speed" aria-label="复听速度"><option value="1">原速</option><option value=".85">0.85 倍</option><option value=".7">0.7 倍</option></select><small id="where"></small></nav></div>
+<div id="score"></div><div class="fields" id="fields"></div><nav><button class="check" id="check"></button><button id="next">下一组</button></nav><small id="tip"></small></div></div>
+
+<footer>离线练习工具 · 不附题页、录音或标准答案。文件只在当前浏览器打开，不上传。答卷和自评仅保留在当前页。导出文件包含两科答案、逐题自评与用时。</footer></main><script>
+const cues=[["1", 1, 126, 144], ["2", 1, 153, 176], ["3", 1, 209, 224], ["4", 1, 223, 237], ["5", 1, 248, 263], ["6", 1, 262, 277], ["7", 1, 324, 336], ["8", 1, 335, 349], ["9", 1, 348, 379], ["10", 1, 379, 386], ["11", 2, 91, 113], ["12", 2, 113, 147], ["13", 2, 147, 169], ["14", 2, 175, 213], ["15", 2, 212, 238], ["16", 2, 290, 311], ["17", 2, 310, 333], ["18", 2, 332, 347], ["19", 2, 347, 367], ["20", 2, 364, 395], ["21–22", 3, 71, 132], ["23–24", 3, 131, 197], ["25", 3, 241, 267], ["26", 3, 266, 285], ["27", 3, 284, 305], ["28", 3, 304, 337], ["29", 3, 336, 365], ["30", 3, 365, 384], ["31", 4, 107, 134], ["32", 4, 133, 151], ["33", 4, 150, 165], ["34", 4, 198, 209], ["35", 4, 239, 256], ["36", 4, 264, 287], ["37", 4, 285, 303], ["38", 4, 302, 322], ["39", 4, 321, 347], ["40", 4, 346, 366]]
+const tracks=Array(4).fill(''),marks=[Array(40).fill(''),Array(40).fill('')]
+const groups=[['听 1',1,10],['听 2',11,20],['听 3',21,30],['听 4',31,40],['读 1A',1,7],['读 1B',8,14],['读 2A',15,21],['读 2B',22,27],['读 3',28,40]]
+const el=x=>document.getElementById(x),au=el('audio'),a=[Array(40).fill(''),Array(40).fill('')],vis=[false,false],elapsed=[0,0],started=[0,0]
+let g=-1,k=0,chain=false,cut=0
+const secs=t=>Math.floor((elapsed[t]+(started[t]?Date.now()-started[t]:0))/1000)
+function stamp(s){return [Math.floor(s/60),s%60].map(v=>String(v).padStart(2,'0')).join(':')}
+function tick(){el('clock').textContent=stamp(secs(k))+(k&&secs(k)>=3600?' · 已到时':'');el('go').textContent=started[k]?'暂停计时':elapsed[k]?'继续计时':'开始计时'}
+function toggle(t){if(started[t]){elapsed[t]+=Date.now()-started[t];started[t]=0}else started[t]=Date.now();tick()}
+
+const pdf=el('pdf'),viewer=el('viewer')
+el('pick').onclick=()=>pdf.click()
+pdf.onchange=()=>{
+ let file=pdf.files[0]
+ if(!file)return
+ if(viewer.hasAttribute('src'))URL.revokeObjectURL(viewer.src)
+ viewer.src=URL.createObjectURL(file)
+ el('separate').href=viewer.src
+ viewer.hidden=false;viewer.style.display='block'
+ el('intro').hidden=true;el('paper').hidden=false;el('separate').hidden=false
+ el('paper').textContent='使用纸书';el('pick').textContent='更换题册 PDF'
+}
+el('paper').onclick=()=>{
+ viewer.hidden=!viewer.hidden;viewer.style.display=viewer.hidden?'none':'block'
+ el('intro').hidden=!viewer.hidden;el('paper').textContent=viewer.hidden?'显示题册':'使用纸书'
+}
+function mountAudio(){
+ au.pause();cut=0
+ if(tracks[g]){au.src=tracks[g];au.playbackRate=+el('speed').value}
+ else{au.removeAttribute('src');au.load()}
+ el('where').textContent='Part '+(g+1)+(tracks[g]?' 已载入':' 待选择')
+}
+for(let i=0;i<4;i++){
+ const button=document.createElement('button'),file=document.createElement('input')
+ file.type='file';file.accept='audio/*';file.setAttribute('aria-label','第 '+(i+1)+' 段本地录音')
+ button.textContent='选录音 '+(i+1)
+ button.onclick=()=>file.click()
+ file.onchange=()=>{
+  if(!file.files.length)return
+  if(tracks[i])URL.revokeObjectURL(tracks[i])
+  tracks[i]=URL.createObjectURL(file.files[0])
+  button.className='ready';button.textContent='✓ 录音 '+(i+1);button.title=file.files[0].name
+  if(i===g){chain=false;mountAudio()}
+ }
+ el('sources').append(button,file)
+}
+function score(t){
+ let right=marks[t].filter(x=>x==='正确').length,pending=marks[t].filter(x=>!x).length
+ return '正确 '+right+'/40 · 待核 '+pending
+}
+function update(){
+ let count=a[k].filter(x=>x.trim()).length
+ el('score').textContent=(k?'阅读':'听力')+' · 已填 '+count+'/40'+(vis[k]?' · '+score(k):'')
+ el('check').textContent=vis[k]?'收起自评':'手动核对'
+ el('tip').textContent=vis[k]?'每题自评一次。未答题请标为错误。多选按书后给出的规则核对。':k?'判断题写全选项。第 28–32 题填罗马数字。':'多选每格填一个字母。回听会暂停连续播放。'
+ for(let row of el('fields').children){
+  let value=marks[k][row.dataset.n],select=row.querySelector('select')
+  select.hidden=!vis[k];select.value=value
+  row.className=!vis[k]||!value?'':value==='正确'?'yes':'no'
+ }
+}
+function listen(){au.play().catch(()=>el('where').textContent='请检查音频格式，并手动播放')}
+function jump(n){
+ chain=false
+ if(!tracks[g]){el('where').textContent='请先选择录音 '+(g+1);return}
+ let c=cues.find(x=>x[0].split('–').includes(String(n)))
+ if(au.duration<=c[2]){el('where').textContent='音频过短，请核对分段';return}
+ cut=c[3];au.currentTime=c[2];au.playbackRate=+el('speed').value
+ el('where').textContent=stamp(c[2])+'–'+stamp(c[3]);listen()
+}
+function show(idx,continuous=false){if(idx===g)return;au.pause();cut=0;chain=continuous;let old=k;g=idx;k=+(g>=4);if(old!==k&&started[old])toggle(old);tick()
+let [title,b,e]=groups[g];el('player').hidden=!!k;el('next').textContent=g===8?'回到首组':'下一组'
+
+if(!k)mountAudio()
+el('fields').replaceChildren()
+for(let i=b-1;i<e;i++){
+ let row=document.createElement('label')
+ row.dataset.n=i
+ row.innerHTML='<b>'+(i+1)+'</b><input autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="第 '+(i+1)+' 题"><select aria-label="第 '+(i+1)+' 题自评"><option value="">待核</option><option>正确</option><option>错误</option></select>'+(!k?'<button type="button">回听</button>':'')
+ let box=row.querySelector('input'),select=row.querySelector('select')
+ box.value=a[k][i]
+ box.oninput=()=>{a[k][i]=box.value;marks[k][i]='';update()}
+ box.onkeydown=ev=>{if(ev.key==='Enter')row.nextElementSibling?.querySelector('input').focus()}
+ select.onchange=()=>{
+  marks[k][i]=select.value==='正确'&&!box.value.trim()?'':select.value;update()
+  if(!box.value.trim()&&!marks[k][i])el('tip').textContent='空白答案无法判为正确。请填写答案或标为错误。'
+ }
+ if(!k)row.querySelector('button').onclick=()=>jump(i+1)
+ el('fields').append(row)
+}
+el('fields').scrollTop=0
+Array.from(el('tabs').children).forEach((b,i)=>b.classList.toggle('on',i===g));update()}
+groups.forEach(([t,b,e],i)=>{let q=document.createElement('button');q.textContent=t+' · '+b+'–'+e;q.onclick=()=>show(i);el('tabs').append(q)})
+au.addEventListener('timeupdate',()=>{if(cut&&au.currentTime>=cut){au.pause();cut=0}})
+
+au.onended=()=>{if(chain&&g<3){show(g+1,true);listen()}else if(chain){chain=false;if(started[0])toggle(0)}}
+el('play').onclick=()=>{
+ let missing=tracks.findIndex(x=>!x)
+ if(missing!==-1){el('where').textContent='连播还需录音 '+(missing+1);return}
+ show(0,true);cut=0;chain=true;au.currentTime=0;el('speed').value=1;au.playbackRate=1
+ if(!started[0])toggle(0);listen()
+}
+el('speed').onchange=()=>au.playbackRate=+el('speed').value;el('check').onclick=()=>{vis[k]=!vis[k];update()};el('go').onclick=()=>toggle(k);el('next').onclick=()=>show((g+1)%9)
+
+el('export').onclick=()=>{
+ let s=['Cambridge IELTS 19 General Training · Test 1']
+ for(let t of [0,1]){
+  s.push((t?'阅读':'听力')+' '+stamp(secs(t))+' · '+score(t),'题号\t作答\t自评')
+  a[t].forEach((z,i)=>s.push((i+1)+'\t'+z+'\t'+(marks[t][i]||'待核')))
+ }
+ let link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+s.join('\n')],{type:'text/plain;charset=utf-8'}));link.download='剑19-听读答卷-'+Date.now()+'.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)}
+show(0);setInterval(tick,500)
+</script></html>
